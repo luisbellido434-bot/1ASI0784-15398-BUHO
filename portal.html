@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÚHO · Elige cómo ingresar</title>
+  <meta name="theme-color" content="#26275f">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#26275f; --navy-dark:#15163f; --navy-soft:#eceefa; --green:#1a8a4a; --green-dark:#146b39; --green-soft:#e3f4ea; --mint:#7be0a8; --ink:#15161a; --muted:#55596b; --bg:#f2f7f4; --line:#dde1e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--navy-dark) url("assets/images/bg-portal-degradado.png") center / cover fixed no-repeat; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar { width: min(1120px, 100% - 36px); margin: 0 auto; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.45rem; }
+    .marca img { width: 44px; height: auto; filter: drop-shadow(0 0 2px rgba(255,255,255,.8)) drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+    .volver { color: #d3d6f5; text-decoration: none; font-size: .9rem; font-weight: 600; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); }
+    .volver:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .contenedor { width: min(1040px, 100% - 36px); margin: auto; padding: 16px 0 44px; }
+    .cab { text-align: center; max-width: 680px; margin: 0 auto 30px; }
+    .pill { display: inline-block; background: rgba(123,224,168,.14); border: 1px solid rgba(123,224,168,.4); color: var(--mint); padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.12; margin-bottom: 10px; }
+    .cab p { color: #d3d6f5; font-size: 1.02rem; line-height: 1.5; }
+    .grid-roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card-rol { background: #fff; color: var(--ink); border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; border: 2px solid transparent; box-shadow: 0 24px 50px -18px rgba(0,0,0,.45); transition: transform .2s, border-color .2s; }
+    .card-rol:hover { transform: translateY(-3px); }
+    .card-rol.recomendado { border-color: var(--green); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; }
+    .ico-rol { width: 52px; height: 52px; border-radius: 14px; background: var(--navy-soft); color: var(--navy); display: grid; place-items: center; font-size: 1.6rem; }
+    .admin .ico-rol { background: var(--green-soft); }
+    .badge-rec { background: var(--green-soft); color: var(--green-dark); font-size: .74rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+    .card-rol h2 { font-size: 1.4rem; color: var(--navy); font-weight: 800; }
+    .card-rol p { color: var(--muted); font-size: .94rem; line-height: 1.5; }
+    .lista { list-style: none; display: grid; gap: 9px; margin: 2px 0 8px; font-size: .9rem; font-weight: 500; }
+    .lista li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .acciones { margin-top: auto; display: grid; gap: 9px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 18px; border-radius: 12px; font: inherit; font-weight: 700; font-size: .95rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; }
+    .btn-navy { background: var(--navy); color: #fff; } .btn-navy:hover { background: var(--navy-dark); }
+    .btn-green { background: var(--green); color: #fff; } .btn-green:hover { background: var(--green-dark); }
+    .barra-movil { margin-top: 26px; background: linear-gradient(135deg, rgba(255,255,255,.11) 0%, rgba(123,224,168,.10) 100%); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .barra-movil p { font-size: .92rem; color: #e2e5fa; max-width: 620px; line-height: 1.5; }
+    .barra-movil .btn { padding: 12px 20px; }
+    @media (max-width: 820px) { .grid-roles { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="marca" href="index.html"><img src="assets/images/logo-buho.png" alt="">BÚHO</a>
+    <a class="volver" href="index.html">← Volver al inicio</a>
+  </header>
+
+  <main class="contenedor">
+    <div class="cab">
+      <span class="pill" id="saludo-pill">Registro verificado</span>
+      <h1>Elige tu perfil de ingreso</h1>
+      <p>Entra a la aplicación web para conductores o al panel de administradores de flota. Tus datos ya están precargados.</p>
+    </div>
+
+    <div class="grid-roles">
+      <article class="card-rol" id="card-conductor">
+        <div class="card-top"><div class="ico-rol" aria-hidden="true">🚗</div><span class="badge-rec" id="badge-conductor" hidden>Recomendado para tu perfil</span></div>
+        <h2>Conductor</h2>
+        <p>Interfaz en cabina para el monitoreo preventivo en tiempo real con visión artificial local en tu navegador.</p>
+        <ul class="lista">
+          <li>Detección de parpadeo (EAR), bostezos y desvíos de mirada</li>
+          <li>Mapa real con rutas por carretera, sin claves de API</li>
+          <li>Alertas escalonadas por voz calmada e historial de viajes</li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-navy" href="demo/index.html">Iniciar sesión como Conductor →</a>
+        </div>
+      </article>
+
+      <article class="card-rol admin" id="card-admin">
+        <div class="card-top"><div class="ico-rol" aria-hidden="true">🏢</div><span class="badge-rec" id="badge-admin" hidden>Recomendado para tu perfil</span></div>
+        <h2>Administrador de flota</h2>
+        <p>Centro de control para supervisar unidades en carretera, semáforos de fatiga y reportes de seguridad.</p>
+        <ul class="lista">
+          <li>Mapa en vivo de las unidades en rutas del Perú</li>
+          <li>Umbrales de riesgo configurables y alertas críticas</li>
+          <li>Gestión de conductores, rutas, calendario y reportes</li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-green" href="dashboard/index.html">Iniciar sesión como Administrador →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="barra-movil">
+      <p><strong>¿Prefieres probarlo en tu celular Android?</strong> Descarga la app móvil (.apk). Antes te mostraremos los permisos que usa y te pediremos autorización.</p>
+      <button type="button" class="btn btn-green" id="btn-abrir-permiso-apk">📱 Descargar app Android (.apk)</button>
+    </div>
+  </main>
+
+  <script src="js/apk-descarga.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const q = new URLSearchParams(location.search);
+    let reg = null;
+    try { reg = JSON.parse(localStorage.getItem("buho_registro_demo") || "null"); } catch (e) {}
+
+    // Sin registro previo (ni datos en la URL) → vuelve al registro de la landing
+    if (!reg && !q.get("correo")) {
+      location.replace("index.html#registro");
+    }
+    reg = reg || {};
+    const nombre = q.get("nombre") || reg.nombre || "";
+    const correo = q.get("correo") || reg.correo || "";
+    const perfil = q.get("perfil") || reg.perfil || "";
+    try { localStorage.setItem("buho_registro_demo", JSON.stringify({ ...reg, nombre, correo, perfil })); } catch (e) {}
+
+    if (nombre) $("saludo-pill").textContent = "Hola, " + nombre.split(" ")[0] + " · registro verificado";
+    const rec = perfil === "gestor" ? "admin" : (perfil ? "conductor" : "");
+    if (rec) { $("card-" + rec).classList.add("recomendado"); $("badge-" + rec).hidden = false; }
+  </script>
+</body>
+</html>

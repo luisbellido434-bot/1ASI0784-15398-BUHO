@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÚHO · Historial y Analítica Pro</title>
+  <script>document.documentElement.dataset.theme=localStorage.getItem("buho_tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="historial">
+  <main class="app">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+      <h1 class="h-pagina" style="margin-bottom:0">Analítica Vial</h1>
+      <div style="display:flex; gap:8px">
+        <button type="button" class="btn btn-borde" id="btn-exportar-csv" style="width:auto; margin-top:0; padding:7px 12px; font-size:0.82rem">⬇ CSV</button>
+        <button type="button" class="btn-tema" data-tema-btn aria-label="Cambiar tema"></button>
+      </div>
+    </div>
+
+    <!-- HERO CON ANILLO DE PUNTAJE GLOBAL DE SEGURIDAD -->
+    <section class="hero-hist" aria-label="Índice global de conducción">
+      <div class="ring-wrap">
+        <svg width="88" height="88" viewBox="0 0 88 88">
+          <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="8"/>
+          <circle id="ring-progreso" cx="44" cy="44" r="36" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="40"/>
+        </svg>
+        <div class="ring-center">
+          <strong id="h-score">88</strong>
+          <span>Puntos</span>
+        </div>
+      </div>
+
+      <div class="hero-hist-info">
+        <h2 id="h-estado-titulo">Conducción Segura</h2>
+        <p id="h-estado-desc">Tu nivel de atención se mantiene estable en la mayoría de trayectos.</p>
+        <div class="hero-hist-kpis">
+          <div><strong id="h-viajes">0</strong><span>Viajes</span></div>
+          <div><strong id="h-alertas">0</strong><span>Alertas</span></div>
+          <div><strong id="h-prom">0.0</strong><span>Prom/viaje</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL ANALÍTICO INTERACTIVO -->
+    <section class="tarjeta" aria-labelledby="t-frec">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <h2 id="t-frec">Patrones de somnolencia</h2>
+        <span class="tag tag-navy" id="tag-vista-graf">Franjas horarias</span>
+      </div>
+      <div class="segmentado" role="group" aria-label="Tipo de gráfico">
+        <button type="button" data-modo="hora" aria-pressed="true">Por franja</button>
+        <button type="button" data-modo="mes" aria-pressed="false">Por mes</button>
+        <button type="button" data-modo="tipo" aria-pressed="false">Por evento</button>
+      </div>
+      <div id="contenedor-grafico"></div>
+      <p class="interpreta" id="interpreta" aria-live="polite"></p>
+    </section>
+
+    <!-- DETALLE DE JORNADAS CON FILTROS -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0 8px">
+      <h2 class="h-seccion" style="margin:0">Jornadas registradas</h2>
+      <span class="ultimo" id="h-count-jornadas">0 viajes</span>
+    </div>
+    <div class="filtros-rutas" id="filtros-historial">
+      <button type="button" class="chip-filtro activo" data-hfiltro="todos">Todas</button>
+      <button type="button" class="chip-filtro" data-hfiltro="limpios">Sin alertas</button>
+      <button type="button" class="chip-filtro" data-hfiltro="alertas">Con alertas</button>
+    </div>
+    <div id="hist-lista-viajes"></div>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

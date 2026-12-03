@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÚHO · Acceso al Sistema</title>
+  <script>document.documentElement.dataset.theme=localStorage.getItem("buho_tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="login">
+  <main class="app">
+    <div class="top-login">
+      <button type="button" class="btn-tema" data-tema-btn aria-label="Cambiar tema"></button>
+    </div>
+
+    <img class="logo" src="images/logo.jpg" alt="Logo de BÚHO">
+
+    <h1 class="titulo" id="titulo-auth">Hola de nuevo</h1>
+    <p class="subtitulo-login" id="sub-auth">Ingresa para viajar con tranquilidad</p>
+
+    <form id="form-login" novalidate>
+      <div class="campo" id="grupo-nombre-reg" hidden>
+        <label for="reg-nombre">Nombre completo</label>
+        <div class="entrada" id="caja-reg-nombre">
+          <input id="reg-nombre" type="text" placeholder="Ej. Joselo De la Cruz" autocomplete="name">
+        </div>
+        <p class="msg-error" id="err-reg-nombre"></p>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <div class="entrada" id="caja-correo">
+          <input id="correo" type="email" placeholder="CorreoElectronico@buho.pe" autocomplete="email" aria-describedby="err-correo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <p class="msg-error" id="err-correo" aria-live="polite"></p>
+      </div>
+
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <div class="entrada" id="caja-clave">
+          <input id="clave" type="password" placeholder="Ingrese contraseña" autocomplete="current-password" aria-describedby="err-clave">
+          <button type="button" class="icono-btn" id="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </button>
+        </div>
+        <p class="msg-error" id="err-clave" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="btn btn-primario" id="btn-ingresar">Iniciar sesión</button>
+      <button type="button" class="enlace" id="btn-cambiar-modo">Registrarse</button>
+      <button type="button" class="enlace" id="btn-recuperar" style="margin-top:4px; font-weight:500">¿Olvidaste tu contraseña?</button>
+
+      <div class="divisor">o</div>
+
+      <button type="button" class="btn btn-normal-pro" id="btn-biometria">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11v4M8 21c0-3 1-5 1-8a3 3 0 0 1 6 0c0 3-1 6-1 8M5 17c1-2 1-4 1-6a6 6 0 0 1 12 0c0 1 0 2-.3 3"/></svg>
+        Ingresar con huella o rostro
+      </button>
+    </form>
+  </main>
+
+  <dialog class="modal" id="dlg-recuperar">
+    <h2 style="margin-bottom:6px">Restablecer contraseña</h2>
+    <p class="subtitulo">Ingresa tu correo registrado y define una nueva clave.</p>
+    <div class="campo">
+      <label for="rec-correo">Correo electrónico</label>
+      <div class="entrada"><input id="rec-correo" type="email" placeholder="nombre@gmail.com"></div>
+    </div>
+    <div class="campo">
+      <label for="rec-clave">Nueva contraseña</label>
+      <div class="entrada"><input id="rec-clave" type="password" placeholder="Mínimo 6 caracteres"></div>
+    </div>
+    <div class="fila-btn">
+      <button type="button" class="btn btn-borde" onclick="document.getElementById('dlg-recuperar').close()">Cancelar</button>
+      <button type="button" class="btn btn-primario" id="btn-guardar-rec">Actualizar clave</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

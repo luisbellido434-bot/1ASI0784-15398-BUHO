@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÚHO · Perfil del Conductor</title>
+  <script>document.documentElement.dataset.theme=localStorage.getItem("buho_tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="perfil">
+  <main class="app">
+
+    <!-- BANNER HERO DE CONDUCTOR VERIFICADO -->
+    <section class="perfil-hero">
+      <header class="perfil-top">
+        <a href="inicio.html" class="btn-volver-hero" aria-label="Volver al inicio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <h1>Perfil Profesional</h1>
+        <button type="button" class="btn-tema" data-tema-btn aria-label="Cambiar tema"></button>
+      </header>
+
+      <div class="perfil-cab">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar" title="Toca para cambiar foto">
+            <img id="img-avatar" src="images/perfil.jpg" alt="Foto de perfil">
+          </div>
+          <button type="button" class="btn-cam-badge" id="btn-cambiar-foto" aria-label="Cambiar foto">📷</button>
+        </div>
+        <input type="file" id="input-foto" accept="image/*" hidden>
+        <h2 id="perfil-nombre">Joselo</h2>
+        <div class="perfil-badges">
+          <span class="badge-hero" id="perfil-rol">🚌 Conductor · Bus</span>
+          <span class="badge-hero oro" id="perfil-rango">★ Piloto Seguro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI TABLERO DE DESEMPEÑO DEL CONDUCTOR -->
+    <section class="perfil-kpis" aria-label="Indicadores del conductor">
+      <div class="kpi-mini"><strong id="pk-score">92/100</strong><span>Puntaje Vial</span></div>
+      <div class="kpi-mini"><strong id="pk-horas">0 h</strong><span>Horas Ruta</span></div>
+      <div class="kpi-mini"><strong id="pk-viajes">0</strong><span>Viajes</span></div>
+    </section>
+
+    <!-- CREDENCIAL DIGITAL / BREVETE DE TRANSPORTE -->
+    <section class="credencial-card" aria-label="Credencial de conductor">
+      <div class="credencial-top">
+        <span>🪪 Credencial Digital BÚHO</span>
+        <button type="button" id="card-datos" style="background:none; border:0; color:var(--accent); font-size:0.75rem; font-weight:700">Editar ✎</button>
+      </div>
+      <div class="credencial-body" id="credencial-body-click">
+        <div class="credencial-datos">
+          <strong id="v-nombre">Josue De la Cruz</strong>
+          <div class="credencial-grid">
+            <div><small>Licencia MTC</small><b id="v-licencia">A-IIb</b></div>
+            <div><small>Unidad</small><b id="v-vehiculo" style="text-transform:capitalize">Bus</b></div>
+            <div><small>Teléfono</small><b id="v-tel">987654321</b></div>
+            <div><small>Estado</small><b style="color:var(--ok)">● Verificado</b></div>
+          </div>
+        </div>
+        <!-- QR Foto de identificación -->
+        <div class="qr-box">
+          <img src="images/qr.jpeg" alt="Código QR de identificación" width="54" height="54">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO DE EMERGENCIA CON PRUEBA SOS DIRECTA -->
+    <section class="sos-card-pro" aria-label="Contacto de emergencia">
+      <div class="sos-card-top" id="card-contacto">
+        <div>
+          <span class="tag tag-alerta" style="margin-bottom:5px">🚨 Contacto SOS</span>
+          <strong style="display:block; font-size:0.96rem" id="v-contacto">Luis De la Cruz</strong>
+          <small class="ultimo" style="display:block">Tel: <span id="v-ctel">987654321</span> · <span id="v-ccorreo">familia@gmail.com</span></small>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="fila-btn" style="margin-top:10px">
+        <button type="button" class="btn btn-sos" id="btn-probar-sos-perfil" style="padding:8px 10px; font-size:0.78rem">📲 Enviar alerta de prueba por WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- AJUSTES DEL SISTEMA CON ESTADO VISIBLE -->
+    <section class="tarjeta lista-opciones" aria-label="Configuración">
+      <button type="button" class="opcion-fila" id="op-tema">
+        <span class="ico-box ico-indigo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Modo oscuro (cabina nocturna)</strong>
+          <small id="sub-tema">Reduce el brillo en viajes de noche</small>
+        </div>
+        <span class="switch-pill" id="sw-tema" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="opcion-fila" id="op-grabacion">
+        <span class="ico-box ico-red">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Grabar video de respaldo</strong>
+          <small id="sub-grab">Evidencia local en cada jornada</small>
+        </div>
+        <span class="switch-pill on" id="sw-grabacion" aria-hidden="true"></span>
+      </button>
+
+      <a href="monitoreo.html" class="opcion-fila">
+        <span class="ico-box ico-sky">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Calibrar cámara y postura</strong>
+          <small>Ajuste facial y prueba de iluminación</small>
+        </div>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+
+      <button type="button" class="opcion-fila" id="op-sensibilidad">
+        <span class="ico-box ico-amber">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Sensibilidad de alertas</strong>
+          <small id="sub-sens">Media · 1.5 segundos</small>
+        </div>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="opcion-fila" id="op-sonido">
+        <span class="ico-box ico-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Sonido y voz del copiloto</strong>
+          <small id="sub-sonido">Voz + tono · 70%</small>
+        </div>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+
+      <button type="button" class="opcion-fila" id="op-biometria-reg">
+        <span class="ico-box ico-indigo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11v4M8 21c0-3 1-5 1-8a3 3 0 0 1 6 0c0 3-1 6-1 8M5 17c1-2 1-4 1-6a6 6 0 0 1 12 0c0 1 0 2-.3 3"/></svg>
+        </span>
+        <div class="opcion-txt">
+          <strong>Acceso biométrico</strong>
+          <small>Vincular huella dactilar o rostro</small>
+        </div>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+    </section>
+
+    <button type="button" class="enlace" id="btn-salir" style="color:var(--danger)">Cerrar sesión</button>
+  </main>
+
+  <dialog class="modal" id="dlg-perfil">
+    <form id="form-perfil" novalidate>
+      <h2 style="margin-bottom:12px">Editar credencial y contacto</h2>
+      <div class="campo">
+        <label for="p-nombre">Nombre completo</label>
+        <div class="entrada" id="caja-nombre"><input id="p-nombre" type="text"></div>
+        <p class="msg-error" id="err-nombre"></p>
+      </div>
+      <div class="dos-col">
+        <div class="campo">
+          <label for="p-licencia">Licencia</label>
+          <div class="entrada"><input id="p-licencia" type="text" placeholder="A-IIb"></div>
+        </div>
+        <div class="campo">
+          <label for="p-vehiculo">Vehículo</label>
+          <div class="entrada">
+            <select id="p-vehiculo">
+              <option value="bus">Bus</option>
+              <option value="camión">Camión</option>
+              <option value="auto">Auto / Taxi</option>
+              <option value="van">Van / Minibús</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="p-tel">Teléfono</label>
+        <div class="entrada" id="caja-tel"><input id="p-tel" type="tel" inputmode="numeric"></div>
+        <p class="msg-error" id="err-tel"></p>
+      </div>
+      <div class="campo">
+        <label for="p-contacto">Contacto de emergencia</label>
+        <div class="entrada"><input id="p-contacto" type="text"></div>
+      </div>
+      <div class="campo">
+        <label for="p-ctel">Teléfono de emergencia</label>
+        <div class="entrada"><input id="p-ctel" type="tel" inputmode="numeric"></div>
+      </div>
+      <div class="campo">
+        <label for="p-ccorreo">Correo de emergencia</label>
+        <div class="entrada"><input id="p-ccorreo" type="email"></div>
+      </div>
+      <div class="fila-btn">
+        <button type="button" class="btn btn-borde" id="btn-cerrar-perfil">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dlg-sens">
+    <h2 style="margin-bottom:8px">Sensibilidad de alertas</h2>
+    <p class="subtitulo">Tiempo de cierre ocular antes de disparar alarma.</p>
+    <div class="campo">
+      <div class="entrada">
+        <select id="s-nivel">
+          <option value="alta">Alta (1.0 s · máxima prevención)</option>
+          <option value="media">Media (1.5 s · recomendada)</option>
+          <option value="baja">Baja (2.0 s)</option>
+        </select>
+      </div>
+    </div>
+    <div class="fila-btn">
+      <button type="button" class="btn btn-borde" onclick="document.getElementById('dlg-sens').close()">Cancelar</button>
+      <button type="button" class="btn btn-primario" id="btn-guardar-sens">Guardar</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="dlg-sonido">
+    <h2 style="margin-bottom:8px">Sonido y volumen</h2>
+    <div class="campo">
+      <label for="s-tipo">Tipo de alerta</label>
+      <div class="entrada">
+        <select id="s-tipo">
+          <option value="voz">Voz + tono de alerta</option>
+          <option value="tono">Solo tono acústico fuerte</option>
+        </select>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="s-vol">Volumen: <strong id="s-vol-txt">70%</strong></label>
+      <input id="s-vol" type="range" min="20" max="100" value="70" style="width:100%">
+      <p class="nota">Por seguridad vial, el volumen mínimo es 20%.</p>
+    </div>
+    <div class="fila-btn">
+      <button type="button" class="btn btn-borde" onclick="document.getElementById('dlg-sonido').close()">Cancelar</button>
+      <button type="button" class="btn btn-primario" id="btn-guardar-sonido">Guardar</button>
+    </div>
+  </dialog>
+
+  <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
