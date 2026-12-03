@@ -1,6 +1,6 @@
 # BÚHO — Tu copiloto digital incansable
 
-Landing Page oficial y **Aplicación Web Progresiva (PWA)** del proyecto **BÚHO**, sistema de detección temprana de somnolencia y distracción en conductores mediante visión artificial en navegador con cámara web convencional y alertas escalonadas.
+
 
 ## Información Académica
 - **Universidad:** Universidad Peruana de Ciencias Aplicadas (UPC) — Facultad de Ingeniería
