@@ -1,0 +1,6 @@
+{
+  "appId": "pe.buho.app",
+  "appName": "BÚHO",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

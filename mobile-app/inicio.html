@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BÚHO · Inicio</title>
+  <script>document.documentElement.dataset.theme=localStorage.getItem("buho_tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");</script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="a11y.js"></script>
+</head>
+<body data-pagina="inicio">
+  <main class="app">
+    <header class="cabecera">
+      <div class="marca"><img src="images/buho img.png" alt="">BÚHO</div>
+      <div class="cabecera-der">
+        <div class="usuario"><strong id="nombre">Conductor</strong><span id="rol">Conductor</span></div>
+        <button type="button" class="btn-tema" data-tema-btn aria-label="Cambiar tema"></button>
+      </div>
+    </header>
+
+    <article class="tarjeta tarjeta-control">
+      <h2>¿Listo para conducir?</h2>
+      <p class="subtitulo" id="estado-sistema" aria-live="polite">Sistema listo</p>
+
+      <div class="estados">
+        <div class="item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <div><strong>Cámara</strong><small id="txt-camara">pendiente</small></div>
+        </div>
+        <div class="item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <div><strong>Reconocimiento</strong><small id="txt-deteccion">activa</small></div>
+        </div>
+        <div class="item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><strong>Calibración</strong><small id="txt-calibracion">sin calibrar</small></div>
+        </div>
+      </div>
+
+      <div class="fila-btn" style="margin-top:0">
+
+        <button type="button" class="btn btn-ia-pro" id="btn-monitoreo-ia">🤖 Conduccion con Asistente</button>
+        <button type="button" class="btn btn-normal-pro" id="btn-monitoreo-normal">🚗 Conducción Normal</button>
+      </div>
+    </article>
+
+    <div class="mapa" id="mapa-inicio" role="region" aria-label="Mapa de ubicación y ruta"></div>
+
+    <section class="tarjeta" aria-labelledby="t-conduccion">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h2 id="t-conduccion">Mi conducción</h2>
+        <span class="tag tag-ok" id="tag-racha">Activo</span>
+      </div>
+      <div class="stats">
+        <div><strong id="st-horas">—</strong><span>Horas conducidas</span></div>
+        <div><strong id="st-viajes">—</strong><span>Viajes realizados</span></div>
+        <div><strong id="st-ultimo">—</strong><span>Último viaje</span></div>
+      </div>
+      <p class="ultimo" id="txt-ultimo"></p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-somnolencia">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+        <h2 id="t-somnolencia">Índice de fatiga actual</h2>
+        <span class="tag" id="tag-sensibilidad">Sensibilidad: Media</span>
+      </div>
+      <div class="nivel-fila">
+        <div>
+          <div class="nivel-valor bajo" id="nivel-valor" aria-live="polite">BAJO</div>
+          <small class="ultimo" id="nivel-texto">Estado óptimo para conducir</small>
+        </div>
+        <div class="barra">
+          <div class="barra-pista" id="barra"><i></i><i></i><i></i></div>
+          <div class="barra-etiquetas"><span>Bajo</span><span>Media</span><span>Alta</span></div>
+        </div>
+      </div>
+      <div class="fila-btn" style="margin-top:12px">
+        <a href="rutas.html" class="btn btn-borde" style="padding:9px; font-size:0.84rem">Explorar rutas</a>
+        <button type="button" class="btn btn-sos" id="btn-sos-contacto" style="padding:9px; font-size:0.84rem">Avisar a familiar</button>
+      </div>
+    </section>
+
+    <section aria-label="Emergencias" class="emergencias">
+      <a class="emergencia em-policia" href="tel:105"><span>Policía</span><strong>105</strong></a>
+      <a class="emergencia em-hospital" href="tel:106"><span>SAMU</span><strong>106</strong></a>
+      <a class="emergencia em-bomberos" href="tel:116"><span>Bomberos</span><strong>116</strong></a>
+    </section>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="datos.js"></script>
+  <script src="mapa-movil.js"></script>
+  <script src="app.js"></script>
+  <script src="ayuda.js"></script>
+</body>
+</html>
